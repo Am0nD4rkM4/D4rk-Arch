@@ -56,9 +56,22 @@ sudo cp "$SCRIPT_DIR/scripts/forgeos-atajos" /usr/local/bin/forgeos-atajos
 sudo cp "$SCRIPT_DIR/scripts/instalar-herramientas-kali.sh" /usr/local/bin/instalar-herramientas-kali.sh
 sudo chmod +x /usr/local/bin/forgeos-menu /usr/local/bin/forgeos-atajos /usr/local/bin/instalar-herramientas-kali.sh
 
-log "4/6 Logo FORGEOS..."
+log "4/6 Logo FORGEOS y fondos predefinidos..."
 mkdir -p "$HOME/.config/forgeos"
 cp "$SCRIPT_DIR/config/forgeos/logo.txt" "$HOME/.config/forgeos/logo.txt"
+# Fondos predefinidos del repo: se copian a ~/Imágenes/ForgeOS/ para
+# tenerlos en esta máquina, pero NO se cambia el fondo que ya tienes
+# puesto (tu foto se queda tal cual). El predeterminado solo se aplica
+# al instalar desde cero.
+if [[ -d "$SCRIPT_DIR/fondos" ]]; then
+  mkdir -p "$HOME/Imágenes/ForgeOS"
+  for imagen in "$SCRIPT_DIR"/fondos/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}; do
+    [[ -e "$imagen" ]] || continue
+    nombre_imagen="$(basename "$imagen")"
+    cp "$imagen" "$HOME/Imágenes/ForgeOS/${nombre_imagen// /_}"
+  done
+  echo "Fondos del repo copiados a ~/Imágenes/ForgeOS/ (tu fondo actual no se cambia)."
+fi
 
 log "5/6 Atajos nuevos en ~/.config/i3/config (con copia de seguridad)..."
 I3CONFIG="$HOME/.config/i3/config"

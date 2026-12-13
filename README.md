@@ -157,6 +157,14 @@ feh --bg-fill ~/Imágenes/tu-foto.png
 
 Esa línea ya está en la config de i3, así que el fondo se pone solo al entrar. Si cambias de foto, corre ese comando con el nombre nuevo.
 
+### Fondos predefinidos en el repo
+
+Las imágenes elegidas por Luis van en la carpeta `fondos/` del repo. Al instalar D4rk-Arch desde cero (en la laptop, en la PC o donde sea), el instalador las copia a `~/Imágenes/ForgeOS/` y deja como fondo la que diga `fondos/PREDETERMINADO.txt` (una línea con el nombre del archivo, por ejemplo `perrita.png`; si está vacío, la primera en orden alfabético). Así el escritorio ya nace con su fondo, sin tener que ponerlo a mano.
+
+Al actualizar con `update-d4rk-arch.sh`, las imágenes también se copian a `~/Imágenes/ForgeOS/`, pero el fondo que ya tienes puesto no se cambia.
+
+Formatos aceptados: `.png`, `.jpg`, `.jpeg` y `.webp`, mejor con nombres sin espacios. Ojo: este repo es público en GitHub, así que las imágenes que se suban quedan visibles para cualquiera.
+
 ## Tus herramientas de Kali en Arch
 
 Las herramientas que usas en Kali están en los repos de Arch, con otros nombres de paquete en algún caso:
@@ -272,6 +280,7 @@ forgeos-arch/
 ├── install-arch.sh       # Arch base -> ForgeOS para Arch
 ├── update-d4rk-arch.sh   # Actualiza una v1 ya instalada a la v2 (sin reinstalar todo)
 ├── LICENSE               # licencia exclusiva de Luis Antonio Angel Alencastro
+├── fondos/               # imágenes de fondo predefinidas (+ PREDETERMINADO.txt)
 ├── config/
 │   ├── i3/config
 │   ├── i3status/config

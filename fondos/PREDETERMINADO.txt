@@ -1,0 +1,5 @@
+# Escribe aquí, en una sola línea, el nombre de la imagen de esta carpeta
+# que debe quedar como fondo al instalar D4rk-Arch desde cero.
+# Ejemplo: perrita.png
+# Si lo dejas así, solo con comentarios, se usa la primera imagen en
+# orden alfabético.

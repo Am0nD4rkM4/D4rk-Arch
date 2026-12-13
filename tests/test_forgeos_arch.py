@@ -47,6 +47,8 @@ def main():
         "config/rofi/config.rasi",
         "config/picom/picom.conf",
         "config/forgeos/logo.txt",
+        "fondos/README.md",
+        "fondos/PREDETERMINADO.txt",
         "scripts/forgeos-monitor",
         "scripts/forgeos-pantallas",
         "scripts/forgeos-quad",
@@ -372,6 +374,15 @@ def main():
     comprobar("script kali instala BlackArch uno por uno",
               "FALLOS_BLACKARCH" in kali
               and 'for paquete in "${PAQ_BLACKARCH[@]}"' in kali)
+    comprobar("install-arch.sh pone el fondo predefinido de fondos/",
+              "fondos/PREDETERMINADO.txt" in instalador
+              and "Imágenes/ForgeOS" in instalador)
+    comprobar("actualizador copia fondos sin cambiar tu fondo actual",
+              "Imágenes/ForgeOS" in actualizador
+              and "tu fondo actual no se cambia" in actualizador)
+    comprobar("README documenta los fondos predefinidos",
+              "Fondos predefinidos" in readme
+              and "PREDETERMINADO.txt" in readme)
     comprobar("README documenta el script de herramientas de Kali",
               "instalar-herramientas-kali.sh" in readme)
 

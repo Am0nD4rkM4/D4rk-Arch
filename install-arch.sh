@@ -215,7 +215,37 @@ if [[ -n "$USER_HOME" && -d "$USER_HOME" ]]; then
   run cp "$SCRIPT_DIR/scripts/instalar-herramientas-kali.sh" /usr/local/bin/instalar-herramientas-kali.sh
   run chmod +x /usr/local/bin/instalar-herramientas-kali.sh
   run cp "$SCRIPT_DIR/config/forgeos/logo.txt" "$USER_HOME/.config/forgeos/logo.txt"
+  # Fondos predefinidos del repo (carpeta fondos/): las imágenes elegidas
+  # por Luis viajan en el repo, se copian a ~/Imágenes/ForgeOS/ y la que
+  # diga fondos/PREDETERMINADO.txt queda como fondo desde la instalación.
+  # Si no hay imágenes, se queda la línea de feh con ~/Imágenes/tu-foto.png.
+  if [[ -d "$SCRIPT_DIR/fondos" ]]; then
+    run mkdir -p "$USER_HOME/Imágenes/ForgeOS"
+    FONDO_PREDETERMINADO=""
+    if [[ -f "$SCRIPT_DIR/fondos/PREDETERMINADO.txt" ]]; then
+      FONDO_PREDETERMINADO="$(grep -Ev '^[[:space:]]*(#|$)' "$SCRIPT_DIR/fondos/PREDETERMINADO.txt" | head -n 1 || true)"
+      FONDO_PREDETERMINADO="${FONDO_PREDETERMINADO// /_}"
+    fi
+    for imagen in "$SCRIPT_DIR"/fondos/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}; do
+      [[ -e "$imagen" ]] || continue
+      nombre_imagen="$(basename "$imagen")"
+      nombre_seguro="${nombre_imagen// /_}"
+      run cp "$imagen" "$USER_HOME/Imágenes/ForgeOS/$nombre_seguro"
+      [[ -z "$FONDO_PREDETERMINADO" ]] && FONDO_PREDETERMINADO="$nombre_seguro"
+    done
+    if [[ -n "$FONDO_PREDETERMINADO" ]] && { $DRY_RUN || [[ -f "$USER_HOME/Imágenes/ForgeOS/$FONDO_PREDETERMINADO" ]]; }; then
+      if $DRY_RUN; then
+        echo "[dry-run] fondo predefinido: ~/Imágenes/ForgeOS/$FONDO_PREDETERMINADO"
+      else
+        sed -i "s|feh --bg-fill .*|feh --bg-fill ~/Imágenes/ForgeOS/$FONDO_PREDETERMINADO 2>/dev/null || true|" "$USER_HOME/.config/i3/config"
+        echo "Fondo predefinido: ~/Imágenes/ForgeOS/$FONDO_PREDETERMINADO"
+      fi
+    elif $DRY_RUN; then
+      echo "[dry-run] sin imágenes en fondos/: queda ~/Imágenes/tu-foto.png"
+    fi
+  fi
   run chown -R "$USER_NAME:$USER_NAME" "$USER_HOME/.config" 2>/dev/null || true
+  run chown -R "$USER_NAME:$USER_NAME" "$USER_HOME/Imágenes" 2>/dev/null || true
   # tmux útil: si no tienes .tmux.conf, se crea uno básico.
   if [[ ! -f "$USER_HOME/.tmux.conf" ]]; then
     if $DRY_RUN; then
@@ -423,7 +453,7 @@ echo "Ahora: cierra sesión, en el login elige la sesión 'i3' y entra."
 echo "Primera vez en i3: Mod = Alt, acepta generar la config si te lo pregunta."
 echo "Atajos: Alt+Return terminal · Alt+T 4 terminales · Alt+M ir al monitor (espacio 1) · Alt+D lanzador · Alt+I InfoForge · Alt+Shift+B bienvenida · Alt+Shift+P captura completa"
 echo "Fondo de pantalla: con feh (nitrogen ya no está en los repos de Arch)."
-echo "Para poner tu foto: feh --bg-fill ~/Imágenes/tu-foto.png"
+echo "Fondos predefinidos: las imágenes de la carpeta fondos/ del repo quedan en ~/Imágenes/ForgeOS/ y la de PREDETERMINADO.txt se pone sola al entrar."
 if [[ "$NO_SEGURIDAD" == false ]]; then
   echo "Seguridad: revisa el cortafuegos con 'sudo ufw status verbose' y abre Tor Browser con 'torbrowser-launcher'."
 fi
