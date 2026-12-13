@@ -300,6 +300,10 @@ def main():
               and ".config/forgeos/fondo-animado.mp4" in actualizador)
     comprobar("actualizador quita el arranque del fondo de i3",
               "grep -Ev" in actualizador and "forgeos-fondo" in actualizador)
+    comprobar("actualizador reaplica tu fondo estático sin tocar tu imagen",
+              "LINEA_FEH" in actualizador
+              and "grep -m1 'feh --bg-fill'" in actualizador
+              and 'feh --bg-fill "$HOME/Imágenes/tu-foto.png"' not in actualizador)
     comprobar("actualizador añade el atajo solo si no existe",
               'grep -q "forgeos-menu"' in actualizador)
     comprobar("actualizador hace copia de seguridad de la config de i3",

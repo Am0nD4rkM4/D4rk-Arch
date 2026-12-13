@@ -151,12 +151,19 @@ BASHRC_EOF
   echo "Logo de la primera terminal añadido a ~/.bashrc."
 fi
 
-log "Recargando i3 y reaplicando el fondo estático..."
+log "Recargando i3 y reaplicando tu fondo estático..."
 if command -v i3-msg >/dev/null 2>&1; then
   i3-msg reload 2>/dev/null || true
 fi
-if [[ -n "${DISPLAY:-}" ]] && command -v feh >/dev/null 2>&1; then
-  feh --bg-fill "$HOME/Imágenes/tu-foto.png" 2>/dev/null || true
+# Reaplicar TU fondo estático tal cual está en tu config de i3 (tu foto),
+# sin tocar ~/Imágenes ni cambiar el nombre del archivo: se lee la línea
+# de feh de tu config y se corre esa misma, nada de un nombre fijo.
+if [[ -n "${DISPLAY:-}" ]] && command -v feh >/dev/null 2>&1 && [[ -f "$I3CONFIG" ]]; then
+  LINEA_FEH="$(grep -m1 'feh --bg-fill' "$I3CONFIG" || true)"
+  if [[ -n "$LINEA_FEH" ]]; then
+    COMANDO_FEH="${LINEA_FEH#exec --no-startup-id }"
+    bash -c "$COMANDO_FEH" 2>/dev/null || true
+  fi
 fi
 
 echo
@@ -164,4 +171,4 @@ echo "Listo: D4rk-Arch v2."
 echo "- Menú ForgeOS: Alt+Shift+N (ahora con Tor Browser)"
 echo "- Herramientas de Kali: sudo instalar-herramientas-kali.sh (94 herramientas, tarda y ocupa varios GB)"
 echo "- Prompt multicolor: abre una terminal nueva para verlo."
-echo "- Fondo animado: eliminado; queda el fondo estático con feh (~/Imágenes/tu-foto.png)."
+echo "- Fondo animado: eliminado; queda tu fondo estático con feh, sin tocar tu imagen."
