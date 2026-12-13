@@ -3,7 +3,8 @@
 # Comprueban que los archivos existen, que los scripts pasan bash -n,
 # que la config de i3 pone el fondo con feh y no menciona apt, y que los scripts
 # son ejecutables. También comprueban la v2: menú en rofi, prompt multicolor,
-# fondo animado y actualizador idempotente. No instalan nada ni tocan el sistema.
+# sin fondo animado (Luis pidió quitarlo) y actualizador idempotente.
+# No instalan nada ni tocan el sistema.
 # Uso: python3 tests/test_forgeos_arch.py
 import os
 import subprocess
@@ -52,7 +53,6 @@ def main():
         "scripts/forgeos-sysinfo",
         "scripts/forgeos-bienvenida",
         "scripts/forgeos-menu",
-        "scripts/forgeos-fondo",
         "scripts/forgeos-atajos",
         "scripts/instalar-herramientas-kali.sh",
     ]
@@ -64,7 +64,7 @@ def main():
                  "scripts/forgeos-monitor",
                  "scripts/forgeos-pantallas", "scripts/forgeos-quad",
                  "scripts/forgeos-sysinfo", "scripts/forgeos-bienvenida",
-                 "scripts/forgeos-menu", "scripts/forgeos-fondo",
+                 "scripts/forgeos-menu",
                  "scripts/forgeos-atajos",
                  "scripts/instalar-herramientas-kali.sh"]:
         completo = os.path.join(RAIZ, ruta)
@@ -78,7 +78,7 @@ def main():
                  "scripts/forgeos-monitor",
                  "scripts/forgeos-pantallas", "scripts/forgeos-quad",
                  "scripts/forgeos-sysinfo", "scripts/forgeos-bienvenida",
-                 "scripts/forgeos-menu", "scripts/forgeos-fondo",
+                 "scripts/forgeos-menu",
                  "scripts/forgeos-atajos",
                  "scripts/instalar-herramientas-kali.sh"]:
         completo = os.path.join(RAIZ, ruta)
@@ -133,7 +133,7 @@ def main():
                     "network-manager-applet", "flameshot", "blueman",
                     "pavucontrol", "pipewire", "pipewire-pulse",
                     "wireplumber", "git", "base-devel",
-                    "xorg-server", "lightdm", "mpv", "ffmpeg"]:
+                    "xorg-server", "lightdm"]:
         comprobar(f"install-arch.sh instala {paquete}",
                   paquete in instalador)
 
@@ -233,7 +233,7 @@ def main():
     for entrada in ["Terminal", "Firefox", "Tor Browser", "Archivos",
                     "InfoForge", "Server-C", "Metasploit", "Armitage",
                     "Wi-Fi", "Bluetooth", "Volumen",
-                    "Fondo animado (on/off)", "Bienvenida", "Monitor",
+                    "Bienvenida", "Monitor",
                     "Bloquear", "Salir de i3"]:
         comprobar(f"menú tiene entrada '{entrada}'",
                   f'"{entrada}"' in menu)
@@ -247,8 +247,8 @@ def main():
               "nmtui" in menu)
     comprobar("menú tiene i3lock para Bloquear",
               "i3lock" in menu)
-    comprobar("menú llama a forgeos-fondo toggle",
-              "forgeos-fondo toggle" in menu)
+    comprobar("menú ya no tiene fondo animado",
+              "Fondo animado" not in menu and "forgeos-fondo" not in menu)
     comprobar("menú tiene entrada 'Tor Browser' (después de Firefox)",
               '"Tor Browser"' in menu)
     comprobar("menú lanza Tor Browser con torbrowser-launcher",
@@ -276,53 +276,30 @@ def main():
     comprobar("actualizador también añade el prompt multicolor",
               "ForgeOS prompt multicolor" in actualizador)
 
-    # 16. v2: fondo animado con mpv + xwinwrap y vídeo generado con ffmpeg.
-    fondo = leer(os.path.join(RAIZ, "scripts/forgeos-fondo"))
-    comprobar("forgeos-fondo usa xwinwrap y mpv",
-              "xwinwrap" in fondo and "mpv" in fondo)
-    comprobar("forgeos-fondo genera el vídeo con ffmpeg (gradients)",
-              "ffmpeg" in fondo and "gradients" in fondo)
-    comprobar("forgeos-fondo apaga solo su instancia (pkill -f del vídeo)",
-              'pkill -f "fondo-animado.mp4"' in fondo)
-    comprobar("forgeos-fondo cae a feh si falta algo",
-              "fondo_estatico" in fondo and "feh --bg-fill" in fondo)
-    comprobar("forgeos-fondo tiene on/off/toggle/status/generar",
-              all(p in fondo for p in ["on)", "off)", "toggle)", "status)",
-                                          "generar)"]))
-    # El paquete xwinwrap del AUR ya no existe (su repo git viene vacío:
-    # "repositorio sin contenido", makepkg dice "PKGBUILD no existe").
-    # Se compila desde el fork de GitHub ujjwal96/xwinwrap con make.
-    comprobar("install-arch.sh compila xwinwrap de GitHub (make)",
-              "github.com/ujjwal96/xwinwrap.git" in instalador
-              and "make install" in instalador
-              and "aur.archlinux.org/xwinwrap" not in instalador)
-    comprobar("config i3 arranca el fondo animado al entrar",
-              "forgeos-fondo on" in config_i3)
-    comprobar("README documenta el fondo animado",
-              "Fondo animado" in readme and "forgeos-fondo toggle" in readme)
+    # 16. Sin fondo animado: Luis pidió quitarlo por completo el
+    # 2026-12-13 (no le gustó la aurora) y quedarse con el fondo
+    # estático de feh. No debe quedar script, arranque ni menú.
+    comprobar("no existe scripts/forgeos-fondo",
+              not os.path.exists(os.path.join(RAIZ, "scripts/forgeos-fondo")))
+    comprobar("config i3 no arranca el fondo animado",
+              "forgeos-fondo" not in config_i3)
+    comprobar("install-arch.sh no instala el fondo animado",
+              "forgeos-fondo" not in instalador
+              and "xwinwrap" not in instalador)
+    comprobar("README ya no ofrece el fondo animado",
+              "forgeos-fondo toggle" not in readme)
 
     # 17. v2: actualizador idempotente, sin reinstalar todo.
-    comprobar("actualizador instala solo mpv y ffmpeg",
-              "mpv ffmpeg" in actualizador)
-    comprobar("actualizador compila xwinwrap solo si falta",
-              "command -v xwinwrap" in actualizador)
-    # xwinwrap de GitHub (el del AUR ya no existe); si make falta, el
-    # actualizador instala base-devel antes de compilar; y los errores
-    # del clon y de make se ven, no se tragan con 2>/dev/null (en la
-    # laptop de Luis la compilación falló en silencio y el fondo quedó
-    # apagado sin saberse por qué).
-    comprobar("actualizador compila xwinwrap de GitHub (make)",
-              "github.com/ujjwal96/xwinwrap.git" in actualizador
-              and "sudo make install" in actualizador
-              and "aur.archlinux.org/xwinwrap" not in actualizador)
-    comprobar("actualizador instala base-devel si falta make",
-              "command -v make" in actualizador
-              and "base-devel git" in actualizador)
-    comprobar("actualizador no traga los errores de xwinwrap",
-              "xwinwrap.git /tmp/forgeos-xwinwrap 2>/dev/null" not in actualizador
-              and "make install) 2>/dev/null" not in actualizador)
-    comprobar("actualizador genera el vídeo solo si falta",
-              "forgeos-fondo generar" in actualizador)
+    comprobar("actualizador instala torbrowser-launcher",
+              "torbrowser-launcher" in actualizador)
+    comprobar("actualizador quita el fondo animado",
+              'pkill -f "fondo-animado.mp4"' in actualizador
+              and "rm -f /usr/local/bin/forgeos-fondo" in actualizador)
+    comprobar("actualizador quita xwinwrap y el vídeo",
+              "/usr/local/bin/xwinwrap" in actualizador
+              and ".config/forgeos/fondo-animado.mp4" in actualizador)
+    comprobar("actualizador quita el arranque del fondo de i3",
+              "grep -Ev" in actualizador and "forgeos-fondo" in actualizador)
     comprobar("actualizador añade el atajo solo si no existe",
               'grep -q "forgeos-menu"' in actualizador)
     comprobar("actualizador hace copia de seguridad de la config de i3",
@@ -350,7 +327,7 @@ def main():
               "ForgeOS primera terminal" in instalador
               and "forgeos-fastfetch-mostrado" in instalador
               and "fastfetch --logo none" in instalador)
-    for ruta in ["scripts/forgeos-menu", "scripts/forgeos-fondo",
+    for ruta in ["scripts/forgeos-menu",
                  "scripts/forgeos-atajos", "update-d4rk-arch.sh"]:
         texto = leer(os.path.join(RAIZ, ruta))
         comprobar(f"{ruta} no trae de vuelta nitrogen ni neofetch",
@@ -388,6 +365,9 @@ def main():
     comprobar("script kali no reinstala metasploit (ya va con --con-blackarch)",
               "metasploit" in kali.lower()
               and "con-blackarch" in kali.lower())
+    comprobar("script kali instala BlackArch uno por uno",
+              "FALLOS_BLACKARCH" in kali
+              and 'for paquete in "${PAQ_BLACKARCH[@]}"' in kali)
     comprobar("README documenta el script de herramientas de Kali",
               "instalar-herramientas-kali.sh" in readme)
 

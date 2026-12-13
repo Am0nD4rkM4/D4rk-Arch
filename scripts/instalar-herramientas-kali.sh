@@ -232,12 +232,25 @@ fi
 
 # ---------------------------------------------------------------------------
 # Paso 5/7: BlackArch (49 paquetes, binarios).
+# Se instalan UNO POR UNO, no en una sola transacción: si un paquete
+# tiene un conflicto o una dependencia rota, pacman tumba toda la
+# transacción y no entra ninguno. Uno por uno, el que falle se anota
+# y los demás siguen; la verificación del final dice cuáles faltan.
 # ---------------------------------------------------------------------------
 echo
-echo "==> 5/7 BlackArch (${#PAQ_BLACKARCH[@]} paquetes)..."
+echo "==> 5/7 BlackArch (${#PAQ_BLACKARCH[@]} paquetes, uno por uno)..."
 if [[ ${#PAQ_BLACKARCH[@]} -gt 0 ]]; then
-  pacman -S --noconfirm --needed "${PAQ_BLACKARCH[@]}" \
-    || echo "Aviso: alguno de BlackArch falló; la verificación del final dice cuál falta."
+  FALLOS_BLACKARCH=()
+  for paquete in "${PAQ_BLACKARCH[@]}"; do
+    echo "--- BlackArch: $paquete"
+    if ! pacman -S --noconfirm --needed "$paquete"; then
+      echo "Aviso: falló $paquete; sigo con los demás."
+      FALLOS_BLACKARCH+=("$paquete")
+    fi
+  done
+  if [[ ${#FALLOS_BLACKARCH[@]} -gt 0 ]]; then
+    echo "Aviso: fallaron ${#FALLOS_BLACKARCH[@]} de BlackArch: ${FALLOS_BLACKARCH[*]}"
+  fi
 else
   echo "Sin lista de BlackArch (no se pudo añadir el repo), lo salto."
 fi

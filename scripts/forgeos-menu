@@ -2,8 +2,8 @@
 # ForgeOS — menú principal en rofi (Alt+Shift+N)
 # Lista en español de lo que más usa Luis: terminales, Firefox, Tor Browser,
 # archivos, InfoForge, Server-C, Metasploit, Armitage, Wi-Fi, Bluetooth,
-# volumen, fondo animado, bienvenida, monitor, bloquear y salir de i3.
-# Son 16 entradas. Las apps de terminal se lanzan con alacritty -e <comando>.
+# volumen, bienvenida, monitor, bloquear y salir de i3.
+# Son 15 entradas. Las apps de terminal se lanzan con alacritty -e <comando>.
 # Uso: forgeos-menu (desde i3 con Alt+Shift+N)
 set -euo pipefail
 
@@ -42,7 +42,6 @@ ELEGIDO="$(printf '%s\n' \
   "Wi-Fi" \
   "Bluetooth" \
   "Volumen" \
-  "Fondo animado (on/off)" \
   "Bienvenida" \
   "Monitor" \
   "Bloquear" \
@@ -99,9 +98,6 @@ case "$ELEGIDO" in
     ;;
   "Volumen")
     lanzar pavucontrol
-    ;;
-  "Fondo animado (on/off)")
-    forgeos-fondo toggle 2>/dev/null || avisar "forgeos-fondo no encontrado: actualiza D4rk-Arch con update-d4rk-arch.sh"
     ;;
   "Bienvenida")
     lanzar "$TERM_CMD" -e forgeos-bienvenida
