@@ -181,7 +181,7 @@ fi
 
 echo
 echo "Listo: D4rk-Arch v2."
-echo "- Menú ForgeOS: Alt+Shift+N (ahora con Tor Browser)"
+echo "- Menú ForgeOS: Alt+Shift+N (ahora con Visual Studio Code)"
 echo "- Herramientas de Kali: sudo instalar-herramientas-kali.sh (94 herramientas, tarda y ocupa varios GB)"
 echo "- Prompt multicolor: abre una terminal nueva para verlo."
 echo "- Fondo animado: eliminado; queda tu fondo estático con feh, sin tocar tu imagen."

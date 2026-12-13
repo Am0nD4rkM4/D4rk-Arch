@@ -92,7 +92,7 @@ Con dos pantallas (laptop + monitor externo), al arrancar el espacio 1 con el mo
 
 Si ya tienes la v1 instalada, no hace falta reinstalar nada: actualiza con el actualizador (ver abajo).
 
-- **Menú ForgeOS** con `Alt+Shift+N`: 15 entradas: terminal, Firefox, Tor Browser, archivos, InfoForge, Server-C, Metasploit, Armitage, Wi-Fi, Bluetooth, volumen, bienvenida, monitor, bloquear y salir de i3. Todo en español, en rofi con el tema verde.
+- **Menú ForgeOS** con `Alt+Shift+N`: 16 entradas: terminal, Firefox, Tor Browser, archivos, Visual Studio Code, InfoForge, Server-C, Metasploit, Armitage, Wi-Fi, Bluetooth, volumen, bienvenida, monitor, bloquear y salir de i3. Todo en español, en rofi con el tema verde.
 - **Prompt multicolor** en la terminal: el usuario en verde, el `@` en amarillo, el host en cian, la ruta en azul y el `$` en verde. Se ve al abrir una terminal nueva.
 - **Actualizador**: si ya tienes la v1, no reinstales todo. En tu clon del repo:
 
@@ -125,7 +125,7 @@ Y algún detalle más por descubrir.
 | `Alt+Shift+Return` | Terminal con tmux |
 | `Alt+T` | **4 terminales en mosaico** (espacio 2) |
 | `Alt+D` | Lanzador rofi |
-| `Alt+Shift+N` | **Menú ForgeOS** (terminal, Firefox, Tor Browser, InfoForge, Server-C, Metasploit, Wi-Fi...) |
+| `Alt+Shift+N` | **Menú ForgeOS** (terminal, Firefox, Tor Browser, Visual Studio Code, InfoForge, Server-C, Metasploit, Wi-Fi...) |
 | `Alt+I` | InfoForge interactivo |
 | `Alt+Shift+I` | InfoForge — sistema local |
 | `Alt+H/J/K/L` o flechas | Moverse entre ventanas |
@@ -260,7 +260,7 @@ Todo solo para tu propia máquina y tu laboratorio, o un objetivo con permiso.
 ## Qué lleva preinstalado
 
 - **Escritorio:** i3, i3status, i3lock, rofi, picom, feh, LightDM
-- **Menú y prompt (v2):** `forgeos-menu` (Alt+Shift+N, 15 entradas), prompt multicolor en bash. El fondo es estático, con `feh`.
+- **Menú y prompt (v2):** `forgeos-menu` (Alt+Shift+N, 16 entradas, incluido Visual Studio Code), prompt multicolor en bash. El fondo es estático, con `feh`.
 - **Monitor:** btop, fastfetch, `forgeos-monitor`, `forgeos-sysinfo`
 - **Terminal:** Alacritty (JetBrains Mono), verde `#00ff41` sobre negro, translúcida (opacity 0.80), tmux
 - **Sistema:** htop, btop, NetworkManager, Bluetooth, PipeWire, brightnessctl
@@ -294,7 +294,7 @@ forgeos-arch/
 │   ├── forgeos-pantallas # dos pantallas: espacio 1 a la pantalla derecha
 │   ├── forgeos-sysinfo   # usuario, uptime, RAM, disco, IP
 │   ├── forgeos-bienvenida # banner + resumen al entrar a i3
-│   ├── forgeos-menu      # menú principal en rofi (v2, Alt+Shift+N, 15 entradas)
+│   ├── forgeos-menu      # menú principal en rofi (v2, Alt+Shift+N, 16 entradas)
 │   ├── forgeos-atajos    # chuleta de atajos en rofi (v2, Alt+Shift+A)
 │   └── instalar-herramientas-kali.sh  # 94 herramientas de Kali (opcional, con sudo)
 └── tests/test_forgeos_arch.py

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # ForgeOS — menú principal en rofi (Alt+Shift+N)
 # Lista en español de lo que más usa Luis: terminales, Firefox, Tor Browser,
-# archivos, InfoForge, Server-C, Metasploit, Armitage, Wi-Fi, Bluetooth,
-# volumen, bienvenida, monitor, bloquear y salir de i3.
-# Son 15 entradas. Las apps de terminal se lanzan con alacritty -e <comando>.
+# archivos, Visual Studio Code, InfoForge, Server-C, Metasploit, Armitage,
+# Wi-Fi, Bluetooth, volumen, bienvenida, monitor, bloquear y salir de i3.
+# Son 16 entradas. Las apps de terminal se lanzan con alacritty -e <comando>.
 # Uso: forgeos-menu (desde i3 con Alt+Shift+N)
 set -euo pipefail
 
@@ -35,6 +35,7 @@ ELEGIDO="$(printf '%s\n' \
   "Firefox" \
   "Tor Browser" \
   "Archivos" \
+  "Visual Studio Code" \
   "InfoForge" \
   "Server-C" \
   "Metasploit" \
@@ -69,6 +70,15 @@ case "$ELEGIDO" in
     ;;
   "Archivos")
     lanzar thunar
+    ;;
+  "Visual Studio Code")
+    # code es el comando de Visual Studio Code en Arch. Se abre directo,
+    # sin pasar por una terminal.
+    if command -v code >/dev/null 2>&1; then
+      lanzar code
+    else
+      avisar "Visual Studio Code no instalado: corre 'sudo pacman -S code'"
+    fi
     ;;
   "InfoForge")
     lanzar "$TERM_CMD" -e bash -c 'cd ~/InfoForge 2>/dev/null || cd ~/infoforge-linux 2>/dev/null || cd /opt/infoforge; python3 infoforge.py interactive; exec bash'

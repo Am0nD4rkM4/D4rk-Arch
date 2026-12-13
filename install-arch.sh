@@ -457,6 +457,6 @@ echo "Fondos predefinidos: las imágenes de la carpeta fondos/ del repo quedan e
 if [[ "$NO_SEGURIDAD" == false ]]; then
   echo "Seguridad: revisa el cortafuegos con 'sudo ufw status verbose' y abre Tor Browser con 'torbrowser-launcher'."
 fi
-echo "Menú ForgeOS: Alt+Shift+N (terminal, Firefox, InfoForge, Server-C, Metasploit, Wi-Fi, salir...)."
+echo "Menú ForgeOS: Alt+Shift+N (terminal, Firefox, Visual Studio Code, InfoForge, Server-C, Metasploit, Wi-Fi, salir...)."
 echo "Prompt multicolor: abre una terminal nueva y verás usuario en verde, @ en amarillo, host en cian y ruta en azul."
 echo "Server-C ya quedó en ~/Server-C: entra ahí y corre 'gcc -Wall -o servidor servidor.c && ./servidor' para probarlo en local."

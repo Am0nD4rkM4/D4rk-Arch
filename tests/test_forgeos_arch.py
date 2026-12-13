@@ -233,6 +233,7 @@ def main():
     # 14. v2: menú ForgeOS en rofi con sus entradas en español.
     menu = leer(os.path.join(RAIZ, "scripts/forgeos-menu"))
     for entrada in ["Terminal", "Firefox", "Tor Browser", "Archivos",
+                    "Visual Studio Code",
                     "InfoForge", "Server-C", "Metasploit", "Armitage",
                     "Wi-Fi", "Bluetooth", "Volumen",
                     "Bienvenida", "Monitor",
@@ -255,6 +256,10 @@ def main():
               '"Tor Browser"' in menu)
     comprobar("menú lanza Tor Browser con torbrowser-launcher",
               "torbrowser-launcher" in menu)
+    comprobar("menú lanza Visual Studio Code directo con code",
+              "command -v code" in menu and "lanzar code" in menu)
+    comprobar("README documenta Visual Studio Code en el menú",
+              "16 entradas" in readme and "Visual Studio Code" in readme)
     comprobar("config i3 tiene atajo Alt+Shift+N para el menú",
               "forgeos-menu" in config_i3 and "$mod+Shift+n" in config_i3)
     comprobar("README documenta el menú (Alt+Shift+N)",
