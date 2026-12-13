@@ -237,7 +237,7 @@ Si quieres las herramientas de Kali más usadas sin instalar todo Kali ni todo B
 - **Wordlists (2):** seclists, rockyou
 - **Miscelánea (2):** pspy, gitleaks
 
-De dónde sale cada una (nombres verificados en archlinux.org, la lista de paquetes de BlackArch y el AUR): **44 de los repos oficiales de Arch, 49 de BlackArch y 1 del AUR** (rockyou). Además descarga linpeas y winpeas desde su GitHub oficial a `~/herramientas/linpeas/`.
+De dónde sale cada una (nombres verificados en archlinux.org, la lista de paquetes de BlackArch y el AUR): **44 de los repos oficiales de Arch, 48 de BlackArch y 2 del AUR** (rockyou y steghide, que ya no está en BlackArch). Además descarga linpeas y winpeas desde su GitHub oficial a `~/herramientas/linpeas/`.
 
 Se corre así (desde el clon del repo, o desde cualquier lado si ya actualizaste, porque también queda en `/usr/local/bin`):
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # D4rk-Arch — instalar las herramientas de Kali más usadas, en Arch.
 # Instala una lista curada de 94 herramientas de auditoría y pentesting
-# (44 de los repos oficiales de Arch, 49 de BlackArch y 1 del AUR),
+# (44 de los repos oficiales de Arch, 48 de BlackArch y 2 del AUR),
 # agrupadas por categoría. NO instala todo Kali ni todo BlackArch
 # (eso son decenas de GB): solo las más usadas.
 # Además descarga linpeas y winpeas (scripts sueltos, no son paquetes)
@@ -76,7 +76,7 @@ fi
 
 echo "D4rk-Arch: herramientas de Kali más usadas (94 paquetes + linpeas/winpeas)."
 echo "Tarda bastante y ocupa varios GB. Deja la laptop enchufada."
-echo "Se instala de los repos oficiales (44), BlackArch (49) y el AUR (1)."
+echo "Se instala de los repos oficiales (44), BlackArch (48) y el AUR (2)."
 if ! $SIN_CONFIRMAR; then
   read -r -p "¿Seguir? [s/N] " RESPUESTA
   case "$RESPUESTA" in
@@ -123,7 +123,10 @@ PAQ_WIFI_OFICIAL=(hcxtools hcxdumptool cowpatty reaver bully pixiewps
 # Forense: analizar discos, memoria, binarios y malware.
 PAQ_FORENSE_OFICIAL=(binwalk foremost perl-image-exiftool volatility3
   sleuthkit yara ghidra radare2 gdb)
-PAQ_FORENSE_BLACKARCH=(scalpel steghide)
+PAQ_FORENSE_BLACKARCH=(scalpel)
+# steghide ya no está en BlackArch (pacman dice «no se ha encontrado el
+# paquete», verificado el 2026-12-13): vive en el AUR.
+PAQ_FORENSE_AUR=(steghide)
 
 # Active Directory y Windows: enumerar dominios, credenciales y sesiones.
 # (ldapdomaindump no existe como paquete en Arch, BlackArch ni AUR.)
@@ -149,7 +152,7 @@ PAQ_BLACKARCH=("${PAQ_RECON_BLACKARCH[@]}" "${PAQ_WEB_BLACKARCH[@]}"
   "${PAQ_RED_BLACKARCH[@]}" "${PAQ_FORENSE_BLACKARCH[@]}"
   "${PAQ_AD_BLACKARCH[@]}" "${PAQ_WORDLISTS_BLACKARCH[@]}"
   "${PAQ_MISC_BLACKARCH[@]}")
-PAQ_AUR=("${PAQ_WORDLISTS_AUR[@]}")
+PAQ_AUR=("${PAQ_WORDLISTS_AUR[@]}" "${PAQ_FORENSE_AUR[@]}")
 
 # Todas, para la verificación del final.
 TODAS=("${PAQ_OFICIAL[@]}" "${PAQ_BLACKARCH[@]}" "${PAQ_AUR[@]}")
@@ -185,7 +188,7 @@ if grep -q "^\[blackarch\]" /etc/pacman.conf 2>/dev/null; then
 else
   echo "Añadiendo BlackArch con su script oficial strap.sh de blackarch.org..."
   # strap.sh mete el repo y sus claves en pacman.conf. Se descarga a /tmp
-  # y se corre ahí; si falla, el resto sigue pero sin los 49 de BlackArch.
+  # y se corre ahí; si falla, el resto sigue pero sin los 48 de BlackArch.
   if (cd /tmp && curl -O https://blackarch.org/strap.sh \
       && chmod +x strap.sh && ./strap.sh); then
     echo "BlackArch añadido; sincronizando su base de datos..."
@@ -231,7 +234,7 @@ if [[ ${#PAQ_OFICIAL[@]} -gt 0 ]]; then
 fi
 
 # ---------------------------------------------------------------------------
-# Paso 5/7: BlackArch (49 paquetes, binarios).
+# Paso 5/7: BlackArch (48 paquetes, binarios).
 # Se instalan UNO POR UNO, no en una sola transacción: si un paquete
 # tiene un conflicto o una dependencia rota, pacman tumba toda la
 # transacción y no entra ninguno. Uno por uno, el que falle se anota
@@ -259,7 +262,7 @@ fi
 # Paso 6/7: AUR con yay, COMO TU USUARIO NORMAL (yay no corre como root).
 # ---------------------------------------------------------------------------
 echo
-echo "==> 6/7 AUR (${#PAQ_AUR[@]} paquete)..."
+echo "==> 6/7 AUR (${#PAQ_AUR[@]} paquetes)..."
 if [[ ${#PAQ_AUR[@]} -gt 0 ]]; then
   if command -v yay >/dev/null 2>&1; then
     sudo -u "$SUDO_USER" yay -S --noconfirm --needed "${PAQ_AUR[@]}" \
